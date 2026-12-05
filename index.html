@@ -1,620 +1,349 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Yaffa Knafeh - הזמנת משלוחים</title>
-    <style>
-      :root {
-        --bg: #fef6e7;
-        --card-bg: rgba(255, 255, 255, 0.98);
-        --accent: #f97316;
-        --accent-soft: rgba(249, 115, 22, 0.16);
-        --accent-strong: #ea580c;
-        --text-main: #111827;
-        --text-muted: #6b7280;
-        --border-subtle: rgba(148, 163, 184, 0.4);
-        --radius-xl: 24px;
-        --radius-pill: 999px;
-        --shadow-soft: 0 18px 55px rgba(0, 0, 0, 0.55);
-      }
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yaffa Knafeh - הזמנת משלוחים</title>
+<meta name="description" content="יאפא כנאפה – בחרו סניף והזמינו כנאפה, בקלאווה ומתוקים במשלוח דרך Wolt או Haat.">
+<meta name="theme-color" content="#0D1F36">
+<meta property="og:type" content="website">
+<meta property="og:title" content="יאפא כנאפה – המתוק של יפו, עד אליכם">
+<meta property="og:description" content="בחרו סניף והזמינו דרך Wolt או Haat.">
+<meta property="og:image" content="https://imageproxy.wolt.com/assets/688094538f90c33b87981827?w=1200">
+<link rel="icon" href="https://imageproxy.wolt.com/assets/67852735bac07d46359bfbf9?w=400">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://imageproxy.wolt.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
-      * {
-        box-sizing: border-box;
-      }
+<!-- ═══════════════════════════════════════════════════════════════
+     PIXEL / TRACKING SLOT
+     Paste the base code of each pixel here (Meta, TikTok, Google…).
+     Order clicks are already wired – see TRACKING CONFIG at the
+     bottom of the page.
 
-      body {
-        margin: 0;
-        min-height: 100vh;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-          sans-serif;
-        background: #fef6e7;
-        color: var(--text-main);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 24px;
-      }
+     Example – Meta Pixel (replace YOUR_PIXEL_ID):
+     <script>
+     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+     n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+     n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+     t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+     document,'script','https://connect.facebook.net/en_US/fbevents.js');
+     fbq('init','YOUR_PIXEL_ID');
+     fbq('track','PageView');
+     </script>
+     ═══════════════════════════════════════════════════════════════ -->
 
-      .shell {
-        position: relative;
-        width: 100%;
-        max-width: 640px;
-        border-radius: var(--radius-xl);
-        padding: 1px;
-        background: radial-gradient(circle at 0 0, #fed7aa, transparent 55%),
-          radial-gradient(circle at 100% 0, #bfdbfe, transparent 55%),
-          radial-gradient(circle at 50% 120%, #bbf7d0, transparent 60%);
-        box-shadow: var(--shadow-soft);
-      }
 
-      .shell::before {
-        content: "";
-        position: absolute;
-        inset: 1px;
-        border-radius: inherit;
-        background: linear-gradient(
-          145deg,
-          rgba(255, 255, 255, 0.12),
-          transparent 30%,
-          transparent 70%,
-          rgba(255, 255, 255, 0.04)
-        );
-        pointer-events: none;
-      }
+<!-- ═══ END PIXEL SLOT ═══ -->
 
-      .card {
-        position: relative;
-        z-index: 1;
-        border-radius: inherit;
-        padding: 22px 22px 20px;
-        background: var(--card-bg);
-        backdrop-filter: blur(20px);
-      }
+<style>
+:root{
+  /* Delivery-links palette */
+  --card-bg:rgba(255,255,255,0.98);
+  --accent:#f97316;--accent-soft:rgba(249,115,22,0.16);--accent-strong:#ea580c;
+  --text-main:#111827;--text-muted:#6b7280;
+  --border-subtle:rgba(148,163,184,0.4);
+  --radius-xl:24px;--radius-pill:999px;
+  --shadow-soft:0 18px 55px rgba(0,0,0,0.55);
+  /* Background (blurred blue) */
+  --blue:#0D1F36;
+  /* Platforms */
+  --wolt:#1d4ed8;--wolt-lt:#3b82f6;
+  --haat:#e11d48;--haat-lt:#ec4899;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  font-family:'Noto Sans Hebrew',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--blue);color:var(--text-main);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{display:block;max-width:100%}
 
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 4px 12px;
-        border-radius: var(--radius-pill);
-        background: rgba(255, 255, 255, 0.9);
-        border: 1px solid var(--border-subtle);
-        color: var(--text-muted);
-        font-size: 11px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
+/* ── Blurred blue geometric background (fixed) ── */
+#bgCanvas{position:fixed;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);z-index:0;pointer-events:none;filter:blur(5px)}
+.bg-glow{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 85% 0%,rgba(249,115,22,.16),transparent 45%),
+             radial-gradient(circle at 0% 100%,rgba(59,130,246,.14),transparent 45%)}
+.page{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:22px 18px 0}
 
-      .eyebrow-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: radial-gradient(circle at 30% 30%, #fff, #22c55e);
-        box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.25);
-      }
+/* ── Gradient shell (from Delivery-links) ── */
+.shell{position:relative;border-radius:var(--radius-xl);padding:1px;
+  background:radial-gradient(circle at 0 0,#fed7aa,transparent 55%),
+             radial-gradient(circle at 100% 0,#bfdbfe,transparent 55%),
+             radial-gradient(circle at 50% 120%,#bbf7d0,transparent 60%);
+  box-shadow:var(--shadow-soft)}
+.card{position:relative;border-radius:23px;background:var(--card-bg);overflow:hidden;isolation:isolate;transform:translateZ(0);-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black)}
 
-      header {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        margin-top: 18px;
-        margin-bottom: 18px;
-      }
+/* ── Eyebrow / badge (from Delivery-links) ── */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 16px;font-weight:600;box-shadow:0 0 0 4px rgba(59,130,246,.06),0 6px 18px rgba(37,99,235,.12);border-radius:var(--radius-pill);background:rgba(255,255,255,.9);border:1px solid rgba(96,165,250,.45);color:#1e3a8a;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.live-dot{position:relative;width:8px;height:8px;border-radius:50%;flex-shrink:0;background:radial-gradient(circle at 35% 35%,#e0f2fe,#38bdf8 45%,#2563eb);box-shadow:0 0 6px 1px rgba(56,189,248,.9),0 0 14px 3px rgba(37,99,235,.45)}
+.live-dot:after{content:'';position:absolute;inset:-5px;border-radius:50%;border:1.5px solid rgba(56,189,248,.7);animation:ping 1.8s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{0%{transform:scale(.5);opacity:1}80%,100%{transform:scale(1.9);opacity:0}}
 
-      .title-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-      }
+/* ═══ HEADER (hero) ═══ */
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:340px}
+.hero-text{padding:30px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.brand-logo{width:150px;height:150px;border-radius:50%;overflow:hidden;flex-shrink:0;background:#0f1f3f;
+  box-shadow:0 0 0 1px rgba(96,165,250,.35),0 0 0 8px rgba(59,130,246,.08),0 18px 40px rgba(15,23,42,.35),0 0 46px rgba(59,130,246,.28)}
+.brand-logo img{width:100%;height:100%;object-fit:cover}
+.brand-name{font-size:30px;font-weight:900;line-height:1.1;background:linear-gradient(135deg,#60a5fa,#1d4ed8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-media{position:relative;min-height:260px;overflow:hidden;border-top-left-radius:23px;border-bottom-left-radius:23px}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-media:after{content:'';position:absolute;inset:0;background:linear-gradient(to left,rgba(255,255,255,.98) 0%,rgba(255,255,255,0) 22%)}
+.free-del{position:absolute;bottom:16px;left:16px;z-index:1;display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:var(--radius-pill);background:rgba(15,31,63,.86);border:1px solid rgba(96,165,250,.55);color:#e0f2fe;font-size:13px;font-weight:700;box-shadow:0 0 18px rgba(59,130,246,.35),0 8px 20px rgba(0,0,0,.25)}
 
-      .brand-row {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
+/* ── Section heading on blue ── */
+.sec-head{display:flex;align-items:center;justify-content:center;gap:14px;margin:34px 0 18px;color:#fff;text-align:center}
+.sec-head h2{font-size:clamp(22px,3vw,30px);font-weight:900}
+.sec-head:before,.sec-head:after{content:'';flex:0 1 120px;height:1px;background:linear-gradient(90deg,transparent,var(--accent))}
+.sec-head:after{background:linear-gradient(270deg,transparent,var(--accent))}
+.sec-sub{color:rgba(255,255,255,.7);text-align:center;font-size:14px;margin:-8px 0 18px}
 
-      .brand-logo {
-        width: 44px;
-        height: 44px;
-        border-radius: 14px;
-        overflow: hidden;
-        border: 1px solid rgba(248, 250, 252, 0.2);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-        flex-shrink: 0;
-        background: radial-gradient(circle at top, #1f2937, #020617);
-      }
+/* ═══ BRANCHES ═══ */
+.b-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.b-card{position:relative;border-radius:20px;background:#fff;border:1px solid rgba(209,213,219,.9);overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 14px 40px rgba(0,0,0,.35);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.b-card:hover{transform:translateY(-3px);border-color:rgba(249,115,22,.8);box-shadow:0 20px 48px rgba(0,0,0,.45)}
+.b-img{height:132px;overflow:hidden;position:relative}
+.b-img img{width:100%;height:100%;object-fit:cover}
+.b-img .pill{position:absolute;top:10px;right:10px}
+.b-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.b-title{font-size:19px;font-weight:800;letter-spacing:.01em}
+.b-addr{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-muted)}
+.b-addr svg{color:var(--accent);flex-shrink:0}
+.b-btns{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.pill{padding:4px 10px;border-radius:999px;background:#fffbeb;border:1px solid #f97316;font-size:11px;color:#9a3412;font-weight:700}
 
-      .brand-logo img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-      }
+/* Order buttons – Delivery-links chip style, enlarged */
+.order-btn{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 14px;border-radius:14px;text-decoration:none;color:var(--text-main);font-weight:700;font-size:15px;border:1px solid;overflow:hidden;transition:transform .12s,box-shadow .18s,filter .18s;-webkit-tap-highlight-color:transparent}
+.order-btn .lbl{display:flex;align-items:center;gap:10px}
+.order-btn img{width:30px;height:30px;border-radius:9px;object-fit:cover;flex-shrink:0;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+.order-btn .go{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;color:#fff;flex-shrink:0;transition:transform .18s}
+.order-btn:hover{box-shadow:0 10px 24px rgba(15,23,42,.18)}
+.order-btn:hover .go{transform:translateX(-3px)}
+.order-btn:active{transform:scale(.985)}
+.order-btn.wolt{border-color:rgba(59,130,246,.7);background:linear-gradient(135deg,rgba(219,234,254,.95),rgba(239,246,255,.98))}
+.order-btn.wolt .go{background:linear-gradient(135deg,var(--wolt-lt),var(--wolt))}
+.order-btn.haat{border-color:rgba(244,114,182,.7);background:linear-gradient(135deg,rgba(252,231,243,.95),rgba(255,241,246,.98))}
+.order-btn.haat .go{background:linear-gradient(135deg,var(--haat-lt),var(--haat))}
+.order-btn:after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:shine 4s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}90%,100%{left:130%}}
+.b-note{font-size:12px;color:var(--text-muted);text-align:center;padding:9px;border-radius:12px;border:1px dashed rgba(148,163,184,.8)}
 
-      h1 {
-        margin: 0;
-        font-size: 26px;
-        letter-spacing: 0.03em;
-        display: flex;
-        align-items: baseline;
-        gap: 0.5ch;
-      }
+/* ═══ PRODUCTS ═══ */
+.p-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.p-card{border-radius:18px;background:#fff;border:1px solid rgba(209,213,219,.9);overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,.32);transition:transform .18s,border-color .18s}
+.p-card:hover{transform:translateY(-3px);border-color:rgba(249,115,22,.8)}
+.p-img{aspect-ratio:1/1;overflow:hidden;background:#fef6e7}
+.p-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.p-card:hover .p-img img{transform:scale(1.06)}
+.p-info{padding:10px 12px 12px}
+.p-info h3{font-size:15px;font-weight:800}
+.p-info p{font-size:12.5px;color:var(--text-muted);margin-top:2px;line-height:1.45}
 
-      h1 span.brand {
-        font-weight: 700;
-        background: linear-gradient(135deg, #60a5fa, #1d4ed8);
-        -webkit-background-clip: text;
-        color: transparent;
-      }
+/* ═══ FOOTER ═══ */
+.footer{margin-top:36px;border-top:1px solid rgba(255,255,255,.12);padding:20px 0 calc(22px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:rgba(255,255,255,.6);font-size:12.5px}
+.f-brand{display:flex;align-items:center;gap:10px}
+.f-brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(96,165,250,.4),0 0 14px rgba(59,130,246,.3)}
+.f-brand b{display:block;color:#fff;font-size:14px}
+.f-links{display:flex;gap:14px;flex-wrap:wrap}
+.f-links span{display:inline-flex;align-items:center;gap:6px}
+.f-links span:before{content:'';width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.f-hl{color:#fdba74}
 
-      h1 span.sub {
-        font-weight: 400;
-        font-size: 17px;
-        color: var(--text-muted);
-      }
+@media (prefers-reduced-motion:reduce){.order-btn:after{display:none}}
 
-      .badge {
-        padding: 6px 12px;
-        border-radius: var(--radius-pill);
-        background: rgba(22, 101, 52, 0.16);
-        border: 1px solid rgba(34, 197, 94, 0.52);
-        font-size: 11px;
-        color: #bbf7d0;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        white-space: nowrap;
-      }
+/* ── Tablet ── */
+@media (max-width:900px){
+  .b-grid{grid-template-columns:1fr 1fr}
+  .p-grid{grid-template-columns:repeat(2,1fr)}
+}
+/* ── Phone ── */
+@media (max-width:640px){
+  .page{padding:14px 14px 0}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-media{order:-1;min-height:0;height:170px;border-radius:23px 23px 0 0}
+  .hero-media:after{background:linear-gradient(to top,rgba(255,255,255,.98) 0%,rgba(255,255,255,0) 40%)}
+  .free-del{bottom:auto;top:12px;left:12px;font-size:12px;padding:5px 11px}
+  .hero-text{padding:14px 18px 22px}
+  .brand-logo{width:104px;height:104px}
+  .brand-name{font-size:24px}
+  .hero-text{gap:12px}
+  .sec-head{margin:26px 0 14px;gap:10px}
+  .sec-head:before,.sec-head:after{flex:0 0 28px}
+  .sec-head h2{font-size:22px}
+  .b-grid{grid-template-columns:1fr}
+  .b-card{flex-direction:row-reverse}
+  .b-img{width:108px;height:auto;flex-shrink:0}
+  .b-img .pill{display:none}
+  .b-body{padding:12px 12px 12px 14px;gap:8px}
+  .b-title{font-size:17px}
+  .order-btn{padding:8px 10px;font-size:14px}
+  .order-btn img,.order-btn .go{width:26px;height:26px}
+  .p-grid{gap:10px}
+  .footer{flex-direction:column;text-align:center}
+  .f-links{justify-content:center}
+}
+</style>
+</head>
+<body>
+<canvas id="bgCanvas"></canvas>
+<div class="bg-glow"></div>
 
-      .badge-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #22c55e;
-      }
+<div class="page">
 
-      .subtitle {
-        margin: 0;
-        font-size: 14px;
-        color: var(--text-muted);
-      }
-
-      .subtitle strong {
-        font-weight: 600;
-      }
-
-      .subtitle strong:nth-of-type(1) {
-        color: #1d4ed8; /* Wolt blue */
-      }
-
-      .subtitle strong:nth-of-type(2) {
-        color: #e11d48; /* Haat red/pink */
-      }
-
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-        margin-top: 18px;
-      }
-
-      .link-tile {
-        position: relative;
-        display: flex;
-        flex-direction: row-reverse;
-        align-items: stretch;
-        gap: 10px;
-        padding: 14px 14px 13px 16px;
-        border-radius: 18px;
-        background: #ffffff;
-        border: 1px solid rgba(209, 213, 219, 0.9);
-        color: var(--text-main);
-        text-decoration: none;
-        transition: transform 0.18s ease, box-shadow 0.18s ease,
-          border-color 0.18s ease, background 0.18s ease;
-        overflow: hidden;
-      }
-
-      .link-body {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-      }
-
-      .link-media {
-        width: 82px;
-        border-radius: 16px;
-        overflow: hidden;
-        flex-shrink: 0;
-        align-self: center;
-        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.28);
-        border: 1px solid rgba(148, 163, 184, 0.5);
-        background: radial-gradient(circle at top, #fee2e2, #fffbeb);
-      }
-
-      .link-media img {
-        width: 150%;
-        height: 100%;
-        display: block;
-        object-fit: cover;
-      }
-
-      .link-tile::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        background: radial-gradient(
-          circle at top right,
-          rgba(255, 255, 255, 0.12),
-          transparent 55%
-        );
-        opacity: 0;
-        transition: opacity 0.18s ease;
-        pointer-events: none;
-      }
-
-      .link-tile:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 12px 30px rgba(148, 163, 184, 0.45);
-        border-color: rgba(249, 115, 22, 0.8);
-        background: linear-gradient(
-            135deg,
-            rgba(254, 249, 195, 0.95),
-            rgba(219, 234, 254, 0.98)
-          ),
-          #ffffff;
-      }
-
-      .link-tile:hover::after {
-        opacity: 1;
-      }
-
-      .link-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-      }
-
-      .link-label {
-        font-size: 13px;
-        color: var(--text-muted);
-      }
-
-      .chip {
-        padding: 4px 9px;
-        border-radius: 999px;
-        font-size: 11px;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        border: 1px solid rgba(148, 163, 184, 0.7);
-        color: #111827;
-        background: rgba(255, 255, 255, 0.9);
-      }
-
-      .chip-logo {
-        width: 16px;
-        height: 16px;
-        border-radius: 999px;
-        object-fit: cover;
-        display: block;
-      }
-
-      .chip.wolt {
-        border-color: rgba(59, 130, 246, 0.7);
-        background: linear-gradient(
-          135deg,
-          rgba(219, 234, 254, 0.95),
-          rgba(239, 246, 255, 0.98)
-        );
-      }
-
-      .chip.haat {
-        border-color: rgba(244, 114, 182, 0.7);
-        background: linear-gradient(
-          135deg,
-          rgba(252, 231, 243, 0.95),
-          rgba(255, 241, 246, 0.98)
-        );
-      }
-
-      .link-title {
-        margin-top: 2px;
-        font-size: 15px;
-        font-weight: 600;
-        letter-spacing: 0.02em;
-      }
-
-      .link-meta {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-top: 6px;
-        font-size: 11px;
-        color: var(--text-muted);
-      }
-
-      .pill {
-        padding: 4px 8px;
-        border-radius: 999px;
-        background: #fefce8;
-        border: 1px solid #fed7aa;
-        font-size: 11px;
-        color: #92400e;
-      }
-
-      .pill.primary {
-        border-color: #f97316;
-        background: #fffbeb;
-        color: #9a3412;
-      }
-
-      .note {
-        margin-top: 18px;
-        padding: 10px 12px;
-        border-radius: 16px;
-        border: 1px dashed rgba(148, 163, 184, 0.8);
-        background: rgba(255, 255, 255, 0.95);
-        font-size: 12px;
-        color: var(--text-muted);
-        display: flex;
-        align-items: flex-start;
-        gap: 8px;
-      }
-
-      .note-icon {
-        width: 18px;
-        height: 18px;
-        border-radius: 6px;
-        background: rgba(251, 191, 36, 0.2);
-        border: 1px solid rgba(245, 158, 11, 0.9);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 11px;
-        color: var(--accent-strong);
-        flex-shrink: 0;
-      }
-
-      footer {
-        margin-top: 14px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        font-size: 11px;
-        color: var(--text-muted);
-      }
-
-      .footer-highlight {
-        color: var(--accent-strong);
-      }
-
-      @media (max-width: 540px) {
-        body {
-          padding: 16px;
-        }
-
-        .card {
-          padding: 18px 16px 16px;
-        }
-
-        .grid {
-          grid-template-columns: 1fr;
-        }
-
-        h1 {
-          font-size: 22px;
-        }
-
-        .badge {
-          display: none;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <main class="shell">
-      <div class="card">
-        <div class="eyebrow">
-          <span class="eyebrow-dot"></span>
-          Yaffa Knafeh · Online Orders
-        </div>
-
-        <header>
-          <div class="title-row">
-            <div class="brand-row">
-              <div class="brand-logo" aria-hidden="true">
-                <img
-                  src="https://yaffaknafeh.com/land/wp-content/uploads/2024/04/Screenshot-at-Apr-30-17-30-17.png"
-                  alt="Yaffa Knafeh logo"
-                />
-              </div>
-              <h1>
-                <span class="brand">יאפא כנאפה</span>
-                <span class="sub">קישורי הזמנה</span>
-              </h1>
-            </div>
-          </div>
-          <p class="subtitle">
-            בחרו את הסניף שלכם להזמנה מהירה דרך
-            <strong>Wolt</strong> או <strong>Haat</strong>.
-          </p>
-        </header>
-
-        <section class="grid" aria-label="קישורי סניפים להזמנה">
-          <!-- Wolt links -->
-          <a
-            class="link-tile"
-            href="https://wolt.com/he/isr/tel-aviv/restaurant/yaffa-knafeh"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div class="link-body">
-              <div class="link-top">
-                <span class="link-label">סניף עולי ציון · Wolt</span>
-                <span class="chip wolt">
-                  <img
-                    class="chip-logo"
-                    src="https://play-lh.googleusercontent.com/qp3dvrnvMAYmJj6ok1AtYJdCP0l4BD_PnyEpXde3nPeufoOc7WH_hIzIlIKVEjYdEAtq=s256-rw"
-                    alt="Wolt logo"
-                  />
-                  Wolt
-                  <span style="width: 6px; height: 6px; border-radius: 999px; background:#3b82f6;"></span>
-                </span>
-              </div>
-              <div class="link-title">יאפא כנאפה | עולי ציון</div>
-              <div class="link-meta">
-                <span>עולי ציון 24, תל אביב</span>
-              </div>
-            </div>
-            <div class="link-media" aria-hidden="true">
-              <img
-                src="https://imageproxy.wolt.com/assets/68809447494117b965bf5c9a"
-                alt=""
-              />
-            </div>
-          </a>
-
-          <a
-            class="link-tile"
-            href="https://wolt.com/he/isr/tel-aviv/restaurant/yaffa-knafeh-beit-eshel"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div class="link-body">
-              <div class="link-top">
-                <span class="link-label">סניף כיכר השעון · Wolt</span>
-                <span class="chip wolt">
-                  <img
-                    class="chip-logo"
-                    src="https://play-lh.googleusercontent.com/qp3dvrnvMAYmJj6ok1AtYJdCP0l4BD_PnyEpXde3nPeufoOc7WH_hIzIlIKVEjYdEAtq=s256-rw"
-                    alt="Wolt logo"
-                  />
-                  Wolt
-                  <span style="width: 6px; height: 6px; border-radius: 999px; background:#3b82f6;"></span>
-                </span>
-              </div>
-              <div class="link-title">יאפא כנאפה | כיכר השעון</div>
-              <div class="link-meta">
-                <span>בית אשל 12, תל אביב</span>
-              </div>
-            </div>
-            <div class="link-media" aria-hidden="true">
-              <img
-                src="https://imageproxy.wolt.com/assets/68809447494117b965bf5c9a"
-                alt=""
-              />
-            </div>
-          </a>
-
-          <a
-            class="link-tile"
-            href="https://wolt.com/he/isr/tel-aviv/restaurant/yaffa-knafeh-dizengoff"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div class="link-body">
-              <div class="link-top">
-                <span class="link-label">סניף דיזנגוף · Wolt</span>
-                <span class="chip wolt">
-                  <img
-                    class="chip-logo"
-                    src="https://play-lh.googleusercontent.com/qp3dvrnvMAYmJj6ok1AtYJdCP0l4BD_PnyEpXde3nPeufoOc7WH_hIzIlIKVEjYdEAtq=s256-rw"
-                    alt="Wolt logo"
-                  />
-                  Wolt
-                  <span style="width: 6px; height: 6px; border-radius: 999px; background:#3b82f6;"></span>
-                </span>
-              </div>
-              <div class="link-title">יאפא כנאפה | דיזנגוף</div>
-              <div class="link-meta">
-                <span>דיזנגוף 175, תל אביב</span>
-              </div>
-            </div>
-            <div class="link-media" aria-hidden="true">
-              <img
-                src="https://imageproxy.wolt.com/assets/68809447494117b965bf5c9a"
-                alt=""
-              />
-            </div>
-          </a>
-
-          <!-- Haat links -->
-          <a
-            class="link-tile"
-            href="https://haat.onelink.me/3ap7/o0pkzjby"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div class="link-body">
-              <div class="link-top">
-                <span class="link-label">סניף עולי ציון · Haat</span>
-                <span class="chip haat">
-                  <img
-                    class="chip-logo"
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmuESYcjLKfq5zPnmXV65TPTdapFc0H5CMyQ&s"
-                    alt="Haat logo"
-                  />
-                  Haat
-                  <span style="width: 6px; height: 6px; border-radius: 999px; background:#ec4899;"></span>
-                </span>
-              </div>
-              <div class="link-title">הזמנה דרך Haat</div>
-              <div class="link-meta">
-                <span>עולי ציון 24, תל אביב</span>
-              </div>
-            </div>
-            <div class="link-media" aria-hidden="true">
-              <img
-                src="https://imageproxy.wolt.com/assets/68809447494117b965bf5c9a"
-                alt=""
-              />
-            </div>
-          </a>
-
-          <a
-            class="link-tile"
-            href="https://haat.onelink.me/3ap7/haq35f88"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div class="link-body">
-              <div class="link-top">
-                <span class="link-label">סניף כיכר השעון · Haat</span>
-                <span class="chip haat">
-                  <img
-                    class="chip-logo"
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmuESYcjLKfq5zPnmXV65TPTdapFc0H5CMyQ&s"
-                    alt="Haat logo"
-                  />
-                  Haat
-                  <span style="width: 6px; height: 6px; border-radius: 999px; background:#ec4899;"></span>
-                </span>
-              </div>
-              <div class="link-title">הזמנה דרך Haat</div>
-              <div class="link-meta">
-                <span> בית אשל 12, תל אביב</span>
-              </div>
-            </div>
-            <div class="link-media" aria-hidden="true">
-              <img
-                src="https://imageproxy.wolt.com/assets/68809447494117b965bf5c9a"
-                alt=""
-              />
-            </div>
-          </a>
-        </section>
-
-        <footer>
-          <span>Yaffa Knafeh · Tel Aviv</span>
-        </footer>
+  <!-- ═══ HEADER ═══ -->
+  <header class="shell">
+    <div class="card hero">
+      <div class="hero-text">
+        <div class="eyebrow"><span class="live-dot"></span>Yaffa Knafeh · Online Orders</div>
+        <div class="brand-logo"><img src="https://imageproxy.wolt.com/assets/67852735bac07d46359bfbf9?w=400" alt="Yaffa Knafeh"></div>
+        <div class="brand-name">יאפא כנאפה</div>
       </div>
-    </main>
-  </body>
-</html>
+      <div class="hero-media">
+        <img src="https://imageproxy.wolt.com/assets/688094538f90c33b87981827?w=1100" alt="כנאפה ובקלאווה" fetchpriority="high">
+        <span class="free-del"><span class="live-dot"></span>משלוח עד הבית</span>
+      </div>
+    </div>
+  </header>
 
+  <!-- ═══ BRANCHES ═══ -->
+  <section id="branches">
+    <div class="sec-head"><h2>מאיזה סניף תרצו להזמין?</h2></div>
+    <p class="sec-sub">בחרו את הסניף שלכם להזמנה מהירה דרך Wolt או Haat</p>
+
+    <div class="b-grid">
+      <article class="b-card">
+        <div class="b-img"><img src="https://imageproxy.wolt.com/assets/6880b33e494117b965bf6d48?w=600" alt="" loading="lazy"><span class="pill">Wolt + Haat</span></div>
+        <div class="b-body">
+          <div class="b-title">עולי ציון</div>
+          <div class="b-addr"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg>עולי ציון 24, תל אביב</div>
+          <div class="b-btns">
+            <a class="order-btn wolt" href="https://wolt.com/he/isr/tel-aviv/restaurant/yaffa-knafeh" target="_blank" rel="noopener noreferrer" data-platform="wolt" data-branch="olei_zion">
+              <span class="lbl"><img src="https://play-lh.googleusercontent.com/qp3dvrnvMAYmJj6ok1AtYJdCP0l4BD_PnyEpXde3nPeufoOc7WH_hIzIlIKVEjYdEAtq=s256-rw" alt="">להזמנה ב-Wolt</span>
+              <span class="go"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span>
+            </a>
+            <a class="order-btn haat" href="https://haat.onelink.me/3ap7/o0pkzjby" target="_blank" rel="noopener noreferrer" data-platform="haat" data-branch="olei_zion">
+              <span class="lbl"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmuESYcjLKfq5zPnmXV65TPTdapFc0H5CMyQ&s" alt="">להזמנה ב-Haat</span>
+              <span class="go"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="b-card">
+        <div class="b-img"><img src="https://imageproxy.wolt.com/assets/6880b49d494117b965bf6dd1?w=600" alt="" loading="lazy"><span class="pill">Wolt + Haat</span></div>
+        <div class="b-body">
+          <div class="b-title">כיכר השעון</div>
+          <div class="b-addr"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg>בית אשל 12, תל אביב</div>
+          <div class="b-btns">
+            <a class="order-btn wolt" href="https://wolt.com/he/isr/tel-aviv/restaurant/yaffa-knafeh-beit-eshel" target="_blank" rel="noopener noreferrer" data-platform="wolt" data-branch="clock_square">
+              <span class="lbl"><img src="https://play-lh.googleusercontent.com/qp3dvrnvMAYmJj6ok1AtYJdCP0l4BD_PnyEpXde3nPeufoOc7WH_hIzIlIKVEjYdEAtq=s256-rw" alt="">להזמנה ב-Wolt</span>
+              <span class="go"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span>
+            </a>
+            <a class="order-btn haat" href="https://haat.onelink.me/3ap7/haq35f88" target="_blank" rel="noopener noreferrer" data-platform="haat" data-branch="clock_square">
+              <span class="lbl"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmuESYcjLKfq5zPnmXV65TPTdapFc0H5CMyQ&s" alt="">להזמנה ב-Haat</span>
+              <span class="go"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="b-card">
+        <div class="b-img"><img src="https://imageproxy.wolt.com/assets/68809e5b8f90c33b87981cb6?w=600" alt="" loading="lazy"><span class="pill">Wolt</span></div>
+        <div class="b-body">
+          <div class="b-title">דיזנגוף</div>
+          <div class="b-addr"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg>דיזנגוף 175, תל אביב</div>
+          <div class="b-btns">
+            <a class="order-btn wolt" href="https://wolt.com/he/isr/tel-aviv/restaurant/yaffa-knafeh-dizengoff" target="_blank" rel="noopener noreferrer" data-platform="wolt" data-branch="dizengoff">
+              <span class="lbl"><img src="https://play-lh.googleusercontent.com/qp3dvrnvMAYmJj6ok1AtYJdCP0l4BD_PnyEpXde3nPeufoOc7WH_hIzIlIKVEjYdEAtq=s256-rw" alt="">להזמנה ב-Wolt</span>
+              <span class="go"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═══ PRODUCTS ═══ -->
+  <section>
+    <div class="sec-head"><h2>המתוקים שלנו</h2></div>
+    <div class="p-grid">
+      <div class="p-card"><div class="p-img"><img src="https://imageproxy.wolt.com/assets/6880b33e494117b965bf6d48?w=500" alt="כנאפה אישית" loading="lazy"></div><div class="p-info"><h3>כנאפה אישית</h3><p>עם פיסטוק וסירופ מי סוכר</p></div></div>
+      <div class="p-card"><div class="p-img"><img src="https://imageproxy.wolt.com/assets/6880b44c494117b965bf6dba?w=500" alt="משולש בקלאווה" loading="lazy"></div><div class="p-info"><h3>משולש בקלאווה</h3><p>בצק עלים בעבודת יד ופיסטוק</p></div></div>
+      <div class="p-card"><div class="p-img"><img src="https://imageproxy.wolt.com/assets/6880b49d494117b965bf6dd1?w=500" alt="צדפות" loading="lazy"></div><div class="p-info"><h3>צדפות</h3><p>בקלאווה טורקית בצורת צדפה</p></div></div>
+      <div class="p-card"><div class="p-img"><img src="https://imageproxy.wolt.com/assets/6880a1978f90c33b87981e51?w=500" alt="עוגת דובאי" loading="lazy"></div><div class="p-info"><h3>עוגת דובאי</h3><p>שוקולד, פיסטוק ובצק כנאפה</p></div></div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="f-brand">
+      <img src="https://imageproxy.wolt.com/assets/67852735bac07d46359bfbf9?w=400" alt="">
+      <div><b>יאפא כנאפה</b><span>Yaffa Knafeh · <span class="f-hl">Tel Aviv</span></span></div>
+    </div>
+    <div class="f-links"><span>עולי ציון 24</span><span>בית אשל 12</span><span>דיזנגוף 175</span></div>
+    <div>© <span id="yr">2026</span> יאפא כנאפה</div>
+  </footer>
+</div>
+
+<script>
+/* ── Blurred blue geometric background ── */
+function drawStarCell(ctx,cx,cy,T){
+  const R=T*0.46,r=T*0.22,n=10;
+  ctx.beginPath();
+  for(let i=0;i<n*2;i++){const a=(Math.PI/n)*i-Math.PI/2,rad=i%2===0?R:r;const x=cx+rad*Math.cos(a),y=cy+rad*Math.sin(a);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+  ctx.closePath();ctx.stroke();
+  ctx.beginPath();ctx.arc(cx,cy,r*0.75,0,Math.PI*2);ctx.stroke();
+  ctx.beginPath();ctx.arc(cx,cy,R*1.02,0,Math.PI*2);ctx.stroke();
+  for(let i=0;i<n;i++){const a=(Math.PI*2/n)*i-Math.PI/2;ctx.beginPath();ctx.moveTo(cx+R*Math.cos(a),cy+R*Math.sin(a));ctx.lineTo(cx+T*0.52*Math.cos(a),cy+T*0.52*Math.sin(a));ctx.stroke();}
+  for(let i=0;i<n;i++){const a1=(Math.PI*2/n)*i-Math.PI/2,a2=(Math.PI*2/n)*(i+0.5)-Math.PI/2,a3=(Math.PI*2/n)*(i+1)-Math.PI/2;
+    ctx.beginPath();ctx.moveTo(cx+r*Math.cos(a1),cy+r*Math.sin(a1));ctx.lineTo(cx+r*1.55*Math.cos(a2),cy+r*1.55*Math.sin(a2));ctx.lineTo(cx+r*Math.cos(a3),cy+r*Math.sin(a3));ctx.stroke();}
+}
+function drawBg(){
+  const c=document.getElementById('bgCanvas');
+  c.width=window.innerWidth+40;c.height=window.innerHeight+40;
+  const ctx=c.getContext('2d');
+  ctx.fillStyle='#0D1F36';ctx.fillRect(0,0,c.width,c.height);
+  ctx.strokeStyle='rgba(255,255,255,0.10)';ctx.lineWidth=1.2;
+  const T=110;
+  for(let y=-1;y<Math.ceil(c.height/T)+2;y++)for(let x=-1;x<Math.ceil(c.width/T)+2;x++)drawStarCell(ctx,x*T+T/2,y*T+T/2,T);
+}
+drawBg();
+let rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(drawBg,120);});
+
+/* ═══════════════════════════════════════════════════════════════
+   TRACKING CONFIG
+   Each order button fires an event with:
+     platform : "wolt" | "haat"
+     branch   : "olei_zion" | "clock_square" | "dizengoff"
+   Sent to whichever pixels are installed in the PIXEL SLOT
+   (Meta fbq, TikTok ttq, Google gtag, GTM dataLayer).
+   ═══════════════════════════════════════════════════════════════ */
+const TRACKING = {
+  metaStandardEvent: 'Lead',        // Meta standard event on order click ('' to disable)
+  customEventName:   'OrderClick',  // custom event name on all platforms
+  passUtmToLinks:    false          // true = forward ?utm_… from this URL to the Wolt links
+};
+function trackEvent(name,params){
+  params=params||{};
+  try{if(window.fbq){if(TRACKING.metaStandardEvent)fbq('track',TRACKING.metaStandardEvent,{content_name:params.platform+'_'+params.branch});fbq('trackCustom',name,params);}}catch(e){}
+  try{if(window.ttq)ttq.track('ClickButton',params);}catch(e){}
+  try{if(window.gtag)gtag('event',name,params);}catch(e){}
+  try{window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:name},params));}catch(e){}
+}
+document.querySelectorAll('.order-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){trackEvent(TRACKING.customEventName,{platform:btn.dataset.platform,branch:btn.dataset.branch,link_url:btn.href});});
+});
+if(TRACKING.passUtmToLinks){
+  const q=new URLSearchParams(location.search),utm=new URLSearchParams();
+  q.forEach(function(v,k){if(k.indexOf('utm_')===0)utm.set(k,v);});
+  if([...utm].length)document.querySelectorAll('.order-btn.wolt').forEach(function(a){const u=new URL(a.href);utm.forEach(function(v,k){u.searchParams.set(k,v);});a.href=u.toString();});
+}
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
