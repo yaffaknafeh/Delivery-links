@@ -134,9 +134,9 @@ img{display:block;max-width:100%}
 .b-note{font-size:12px;color:var(--text-muted);text-align:center;padding:9px;border-radius:12px;border:1px dashed rgba(148,163,184,.8)}
 
 /* ═══ PRODUCTS – infinite carousel ═══ */
-.marquee{--card-w:230px;--gap:14px;--speed:45s;position:relative;overflow:hidden;direction:ltr;padding:6px 0 18px;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.marquee-track{display:flex;gap:var(--gap);width:max-content;animation:marquee var(--speed) linear infinite;will-change:transform}
+.marquee{--card-w:230px;--gap:14px;--speed:45s;position:relative;overflow:hidden;direction:ltr;padding:6px 0 18px}
+
+.marquee-track{display:flex;gap:var(--gap);width:max-content;animation:marquee var(--speed) linear infinite}
 .marquee:hover .marquee-track{animation-play-state:paused}
 @keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-50% - var(--gap)/2),0,0)}}
 .p-card{flex:0 0 var(--card-w);direction:rtl;border-radius:18px;background:#fff;border:1px solid rgba(209,213,219,.9);overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.3);transition:border-color .18s}
@@ -276,24 +276,24 @@ img{display:block;max-width:100%}
     <div class="sec-head"><h2>המתוקים שלנו</h2></div>
     <div class="marquee">
       <div class="marquee-track">
-        <div class="p-card"><div class="p-img"><img src="images/yk-kadaif-pistachio.jpg" alt="קדאיף פיסטוק" loading="lazy" decoding="async" width="600" height="600"></div><div class="p-info"><h3>קדאיף פיסטוק</h3></div></div>
-        <div class="p-card"><div class="p-img"><img src="images/yk-dubai-chocolate.jpg" alt="שוקולד דובאי" loading="lazy" decoding="async" width="600" height="600"></div><div class="p-info"><h3>שוקולד דובאי</h3></div></div>
-        <div class="p-card"><div class="p-img"><img src="images/yk-dubai-cake.jpg" alt="עוגת דובאי" loading="lazy" decoding="async" width="600" height="600"></div><div class="p-info"><h3>עוגת דובאי</h3></div></div>
-        <div class="p-card"><div class="p-img"><img src="images/yk-baklava-shake.jpg" alt="בקלאווה שייק" loading="lazy" decoding="async" width="600" height="600"></div><div class="p-info"><h3>בקלאווה שייק</h3></div></div>
-        <div class="p-card"><div class="p-img"><img src="images/yk-dubai-chocolate-box.jpg" alt="מארז שוקולד דובאי" loading="lazy" decoding="async" width="600" height="600"></div><div class="p-info"><h3>מארז שוקולד דובאי</h3></div></div>
-        <div class="p-card"><div class="p-img"><img src="images/yk-dubai-ice-cream.jpg" alt="ארטיק דובאי" loading="lazy" decoding="async" width="600" height="600"></div><div class="p-info"><h3>ארטיק דובאי</h3></div></div>
-        <div class="p-card"><div class="p-img"><img src="images/yk-sweets-box.jpg" alt="מארז מיקס מתוקים" loading="lazy" decoding="async" width="600" height="600"></div><div class="p-info"><h3>מארז מיקס מתוקים</h3></div></div>
-        <div class="p-card"><div class="p-img"><img src="images/yk-baklava-box.jpg" alt="מארז בקלאווה" loading="lazy" decoding="async" width="600" height="600"></div><div class="p-info"><h3>מארז בקלאווה</h3></div></div>
-        <div class="p-card"><div class="p-img"><img src="images/yk-trilece.jpg" alt="טרילצ'ה טורקית" loading="lazy" decoding="async" width="600" height="600"></div><div class="p-info"><h3>טרילצ'ה טורקית</h3></div></div>
-        <div class="p-card" aria-hidden="true"><div class="p-img"><img src="images/yk-kadaif-pistachio.jpg" alt="" loading="lazy" decoding="async" width="600" height="600"></div><div class="p-info"><h3>קדאיף פיסטוק</h3></div></div>
-        <div class="p-card" aria-hidden="true"><div class="p-img"><img src="images/yk-dubai-chocolate.jpg" alt="" loading="lazy" decoding="async" width="600" height="600"></div><div class="p-info"><h3>שוקולד דובאי</h3></div></div>
-        <div class="p-card" aria-hidden="true"><div class="p-img"><img src="images/yk-dubai-cake.jpg" alt="" loading="lazy" decoding="async" width="600" height="600"></div><div class="p-info"><h3>עוגת דובאי</h3></div></div>
-        <div class="p-card" aria-hidden="true"><div class="p-img"><img src="images/yk-baklava-shake.jpg" alt="" loading="lazy" decoding="async" width="600" height="600"></div><div class="p-info"><h3>בקלאווה שייק</h3></div></div>
-        <div class="p-card" aria-hidden="true"><div class="p-img"><img src="images/yk-dubai-chocolate-box.jpg" alt="" loading="lazy" decoding="async" width="600" height="600"></div><div class="p-info"><h3>מארז שוקולד דובאי</h3></div></div>
-        <div class="p-card" aria-hidden="true"><div class="p-img"><img src="images/yk-dubai-ice-cream.jpg" alt="" loading="lazy" decoding="async" width="600" height="600"></div><div class="p-info"><h3>ארטיק דובאי</h3></div></div>
-        <div class="p-card" aria-hidden="true"><div class="p-img"><img src="images/yk-sweets-box.jpg" alt="" loading="lazy" decoding="async" width="600" height="600"></div><div class="p-info"><h3>מארז מיקס מתוקים</h3></div></div>
-        <div class="p-card" aria-hidden="true"><div class="p-img"><img src="images/yk-baklava-box.jpg" alt="" loading="lazy" decoding="async" width="600" height="600"></div><div class="p-info"><h3>מארז בקלאווה</h3></div></div>
-        <div class="p-card" aria-hidden="true"><div class="p-img"><img src="images/yk-trilece.jpg" alt="" loading="lazy" decoding="async" width="600" height="600"></div><div class="p-info"><h3>טרילצ'ה טורקית</h3></div></div>
+        <div class="p-card"><div class="p-img"><img src="images/yk-kadaif-pistachio.jpg" alt="קדאיף פיסטוק" decoding="async" width="600" height="600"></div><div class="p-info"><h3>קדאיף פיסטוק</h3></div></div>
+        <div class="p-card"><div class="p-img"><img src="images/yk-dubai-chocolate.jpg" alt="שוקולד דובאי" decoding="async" width="600" height="600"></div><div class="p-info"><h3>שוקולד דובאי</h3></div></div>
+        <div class="p-card"><div class="p-img"><img src="images/yk-dubai-cake.jpg" alt="עוגת דובאי" decoding="async" width="600" height="600"></div><div class="p-info"><h3>עוגת דובאי</h3></div></div>
+        <div class="p-card"><div class="p-img"><img src="images/yk-baklava-shake.jpg" alt="בקלאווה שייק" decoding="async" width="600" height="600"></div><div class="p-info"><h3>בקלאווה שייק</h3></div></div>
+        <div class="p-card"><div class="p-img"><img src="images/yk-dubai-chocolate-box.jpg" alt="מארז שוקולד דובאי" decoding="async" width="600" height="600"></div><div class="p-info"><h3>מארז שוקולד דובאי</h3></div></div>
+        <div class="p-card"><div class="p-img"><img src="images/yk-dubai-ice-cream.jpg" alt="ארטיק דובאי" decoding="async" width="600" height="600"></div><div class="p-info"><h3>ארטיק דובאי</h3></div></div>
+        <div class="p-card"><div class="p-img"><img src="images/yk-sweets-box.jpg" alt="מארז מיקס מתוקים" decoding="async" width="600" height="600"></div><div class="p-info"><h3>מארז מיקס מתוקים</h3></div></div>
+        <div class="p-card"><div class="p-img"><img src="images/yk-baklava-box.jpg" alt="מארז בקלאווה" decoding="async" width="600" height="600"></div><div class="p-info"><h3>מארז בקלאווה</h3></div></div>
+        <div class="p-card"><div class="p-img"><img src="images/yk-trilece.jpg" alt="טרילצ'ה טורקית" decoding="async" width="600" height="600"></div><div class="p-info"><h3>טרילצ'ה טורקית</h3></div></div>
+        <div class="p-card" aria-hidden="true"><div class="p-img"><img src="images/yk-kadaif-pistachio.jpg" alt="" decoding="async" width="600" height="600"></div><div class="p-info"><h3>קדאיף פיסטוק</h3></div></div>
+        <div class="p-card" aria-hidden="true"><div class="p-img"><img src="images/yk-dubai-chocolate.jpg" alt="" decoding="async" width="600" height="600"></div><div class="p-info"><h3>שוקולד דובאי</h3></div></div>
+        <div class="p-card" aria-hidden="true"><div class="p-img"><img src="images/yk-dubai-cake.jpg" alt="" decoding="async" width="600" height="600"></div><div class="p-info"><h3>עוגת דובאי</h3></div></div>
+        <div class="p-card" aria-hidden="true"><div class="p-img"><img src="images/yk-baklava-shake.jpg" alt="" decoding="async" width="600" height="600"></div><div class="p-info"><h3>בקלאווה שייק</h3></div></div>
+        <div class="p-card" aria-hidden="true"><div class="p-img"><img src="images/yk-dubai-chocolate-box.jpg" alt="" decoding="async" width="600" height="600"></div><div class="p-info"><h3>מארז שוקולד דובאי</h3></div></div>
+        <div class="p-card" aria-hidden="true"><div class="p-img"><img src="images/yk-dubai-ice-cream.jpg" alt="" decoding="async" width="600" height="600"></div><div class="p-info"><h3>ארטיק דובאי</h3></div></div>
+        <div class="p-card" aria-hidden="true"><div class="p-img"><img src="images/yk-sweets-box.jpg" alt="" decoding="async" width="600" height="600"></div><div class="p-info"><h3>מארז מיקס מתוקים</h3></div></div>
+        <div class="p-card" aria-hidden="true"><div class="p-img"><img src="images/yk-baklava-box.jpg" alt="" decoding="async" width="600" height="600"></div><div class="p-info"><h3>מארז בקלאווה</h3></div></div>
+        <div class="p-card" aria-hidden="true"><div class="p-img"><img src="images/yk-trilece.jpg" alt="" decoding="async" width="600" height="600"></div><div class="p-info"><h3>טרילצ'ה טורקית</h3></div></div>
       </div>
     </div>
   </section>
